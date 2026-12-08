@@ -851,13 +851,17 @@ const Store = {
   _col(path, data) { const [col, id] = path.split('/'); if (col !== 'recipes') return; const all = LS.get(col) || {}; if (data) all[id] = data; else delete all[id]; LS.set(col, all); },
   async sendLink(email) { return this.sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + location.pathname}}); },
   async verifyCode(email, token) { return this.sb.auth.verifyOtp({email, token, type: 'email'}); },
+  async signInPw(email, password) { return this.sb.auth.signInWithPassword({email, password}); },
   async signOut() { await this.sb.auth.signOut(); }
 };
 function renderLogin() {
   return `<div class="loading" style="min-height:60vh"><div class="logo-mark" style="width:88px;height:88px;border-radius:24px"><svg viewBox="40 40 944 944" width="100%" height="100%" aria-hidden="true" focusable="false"><rect width="1024" height="1024" fill="#E8B84B"/> <g fill="none" stroke="#F3C7CE" stroke-width="34" stroke-linecap="round"> <path d="M330 330c-34-40 34-66 0-108s26-62 8-92"/> <path d="M470 330c-34-40 34-66 0-108s26-62 8-92"/> <path d="M610 330c-34-40 34-66 0-108s26-62 8-92"/> </g> <path transform="translate(183.5 800) scale(0.5600 -0.5600)" d="M1001 326V0H831V303Q831 357 802.5 386.5Q774 416 724 416Q674 416 645.5 386.5Q617 357 617 303V0H447V303Q447 357 418.5 386.5Q390 416 340 416Q290 416 261.5 386.5Q233 357 233 303V0H62V558H233V488Q259 523 301.0 543.5Q343 564 396 564Q459 564 508.5 537.0Q558 510 586 460Q615 506 665.0 535.0Q715 564 774 564Q878 564 939.5 501.0Q1001 438 1001 326Z" fill="#2F6E5E"/> <circle cx="790" cy="740" r="62" fill="#F3C7CE"/></svg></div><h1 style="font-size:28px;font-weight:800">Welcome to mahlzeit</h1>
-    <p style="max-width:420px;margin:0">Sign in with your email so the plan and shopping list stay in sync between your phones. We'll email you a 6-digit code — no password needed.</p>
-    <form data-form="login" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(440px,100%)"><input class="input" id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="email" style="flex:1 1 220px"><button class="btn primary" type="submit">Send code</button></form>
-    <form data-form="code" id="codeForm" hidden style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(440px,100%)"><input class="input" id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code" style="flex:1 1 160px;letter-spacing:.2em;text-align:center"><button class="btn mustard" type="submit">Sign in</button></form>
+    <p style="max-width:420px;margin:0">Sign in with the email and password you set up for your household, so the plan and shopping list stay in sync between your phones.</p>
+    <div style="display:flex;flex-direction:column;gap:8px;width:min(440px,100%)"><input class="input" id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="username" style="width:100%">
+    <form data-form="pw" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><input class="input" id="loginPw" type="password" required placeholder="Password" autocomplete="current-password" style="flex:1 1 180px"><button class="btn primary" type="submit">Sign in</button></form></div>
+    <details style="max-width:440px;width:100%;font-size:13.5px"><summary style="cursor:pointer;color:var(--muted)">No password? Email me a code instead</summary>
+    <form data-form="login" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px"><button class="btn small" type="submit">Send code</button></form>
+    <form data-form="code" id="codeForm" hidden style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(440px,100%);margin-top:8px"><input class="input" id="loginCode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6-digit code" style="flex:1 1 160px;letter-spacing:.2em;text-align:center"><button class="btn mustard" type="submit">Sign in</button></form></details>
     <div id="loginMsg" style="font-size:13.5px;max-width:420px"></div></div>`;
 }
 
@@ -2743,9 +2747,15 @@ Object.assign(H, {
 ['check', 'uncheck', 'have', 'needp', 'xdel', 'rskip', 'rdel', 'dogen', 'pickslot', 'clear', 'lo', 'pickadd'].forEach(k => { const f = H[k]; H[k] = (a, e) => { const r = f(a, e); scheduleTodoSync(); return r; }; });
 { const v = H.view; H.view = a => { v(a); if (a.dataset.v === 'shop' && Todo.account) Todo.sync(false); }; }
 document.addEventListener('submit', async e => {
-  const f = e.target.dataset.form; if (f !== 'login' && f !== 'code') return; e.preventDefault();
+  const f = e.target.dataset.form; if (f !== 'login' && f !== 'code' && f !== 'pw') return; e.preventDefault();
   const email = $('#loginEmail').value.trim(); const msg = $('#loginMsg');
-  if (f === 'login') {
+  if (!email) { msg.textContent = 'Please type your email first.'; $('#loginEmail').focus(); return; }
+  if (f === 'pw') {
+    msg.textContent = 'Signing in…';
+    const {error} = await Store.signInPw(email, $('#loginPw').value);
+    msg.textContent = error ? (/invalid login/i.test(error.message) ? 'That email or password didn\'t work. Check both and try again.' : 'Couldn\'t sign in: ' + error.message) : '✅ Signed in!';
+    if (!error) setTimeout(() => location.replace(location.pathname), 300);
+  } else if (f === 'login') {
     msg.textContent = 'Sending…';
     const {error} = await Store.sendLink(email);
     if (error) { msg.textContent = 'Couldn\'t send the email: ' + error.message; return; }
