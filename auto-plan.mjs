@@ -14,7 +14,7 @@ const PLAN_DAY = (process.env.PLAN_DAY || 'fri').toLowerCase().slice(0, 3);
 if (!URL_ || !KEY) { console.error('Add SUPABASE_URL and SUPABASE_SERVICE_KEY as repository secrets.'); process.exit(1); }
 
 async function rest(p, opts = {}) {
-  const r = await fetch(`${URL_}/rest/v1/${p}`, {...opts, headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(opts.headers || {})}});
+  const r = await fetch(`${URL_}/rest/v1/${p}`, {...opts, headers: {apikey: KEY, ...(KEY.startsWith('sb_') ? {} : {Authorization: `Bearer ${KEY}`}), 'Content-Type': 'application/json', ...(opts.headers || {})}});
   const t = await r.text();
   if (!r.ok) throw new Error(`Supabase ${r.status}: ${t}`);
   return t ? JSON.parse(t) : null;
