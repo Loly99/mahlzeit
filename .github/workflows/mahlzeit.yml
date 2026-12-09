@@ -1,0 +1,32 @@
+# mahlzeit: keeps Supabase awake and makes next week's plan automatically.
+name: mahlzeit weekly plan
+on:
+  schedule:
+    - cron: '17 5,17 * * *'   # twice a day (about 06:17 and 18:17 Vienna time)
+  workflow_dispatch:           # lets you run it by hand from the Actions tab
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Vienna
+      PLAN_DAY: fri            # the day next week's plan appears (mon, tue, … sun)
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Plan the week
+        run: node tools/auto-plan.mjs
+      - name: Weekly heartbeat (GitHub switches schedules off after 60 quiet days)
+        run: |
+          if [ -n "$(git status --porcelain tools/last-run.txt)" ]; then
+            git config user.name "mahlzeit bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tools/last-run.txt
+            git commit -m "Weekly heartbeat"
+            git push
+          fi
