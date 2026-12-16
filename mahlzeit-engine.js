@@ -237,6 +237,11 @@ I('vinegar','Vinegar (Essig)','🫙','pantry','Hofer',500,'ml',0.99,365,null);
 I('sugar','Sugar','🍬','pantry','Hofer',1000,'g',1.29,365,null);
 I('icingsugar','Icing sugar (Staubzucker)','🍬','pantry','Hofer',500,'g',1.19,365,null);
 I('yeast','Yeast (Germ / Hefe)','🧁','pantry','Hofer',1,'pack',0.79,90,null);
+I('gelatine','Gelatine sheets','🧊','dry','Hofer',12,'pc',1.49,365,null);
+I('polenta','Polenta (cornmeal)','🌽','dry','Hofer',500,'g',1.49,365,null);
+I('kohlrabi','Kohlrabi','🥬','produce','Hofer',1,'pc',0.99,10,M(5,11));
+I('brusselssprouts','Brussels sprouts','🥬','produce','Hofer',500,'g',2.49,7,M(10,2));
+I('asparagus','Asparagus (white or green)','🌱','produce','Hofer',500,'g',5.49,4,M(4,6));
 // Bread & snacks
 I('bakebaguette','Bake-at-home baguettes','🥖','bakery','Hofer',4,'pc',1.29,5,null);
 I('rusks','Rusks (Biscotten)','🍞','bakery','Hofer',1,'pack',1.19,120,null,'x');
@@ -569,6 +574,102 @@ const RECIPES = [
 {id:'drelderspritz',n:'Elderflower Spritzer (alcohol-free)',e:'🌼',cu:'Austrian',main:'Drink',meal:['drink'],prep:3,cook:0,serves:2,tags:['mocktail','3 min','alcohol-free'],
  ing:[['elder',60,'elderflower syrup'],['soda',400],['lemon',0.5,'sliced'],['mint',0.1,'a few leaves'],'ice cubes'],
  steps:['Put ice, lemon slices and mint into two glasses.','Add 30 ml elderflower syrup to each.','Top up with sparkling water and stir gently.']},
+// ---------- From the family cookbook (home-cook picks) ----------
+{id:'pannacotta',n:'Vanilla Panna Cotta with Berries',e:'🍮',cu:'Italian',main:'Dessert',meal:['dessert'],prep:15,cook:10,serves:4,tags:['make ahead','no-bake'],ahead:'Set 4+ hours or overnight; keeps 3 days covered in the fridge.',by:'Family cookbook',
+ ing:[['cream',500,'about 2 packs'],['gelatine',4,'sheets'],'80 g sugar · 1 vanilla pod (or 2 tsp vanilla sugar) · 1 tbsp Amaretto (optional)',['berries',150,'thawed, to serve']],
+ steps:['Soak the gelatine sheets 10 minutes in ice-cold water.','Bring the cream, sugar and vanilla (pod + scraped seeds) to the boil, take off the heat and let it infuse 15 minutes.','Squeeze out the gelatine, stir it into the warm cream until dissolved, add the Amaretto and strain.','Pour into cold-rinsed cups or moulds and chill at least 4 hours. Serve with the berries.']},
+{id:'chocmousse',n:'Chocolate Mousse',e:'🍫',cu:'French',main:'Dessert',meal:['dessert'],prep:25,cook:5,serves:6,tags:['make ahead'],ahead:'Make a day ahead — it sets better overnight.',by:'Family cookbook',
+ ing:[['choc',200,'dark, chopped'],['cream',400,'whipped to soft peaks'],['eggs',4,'2 whole + 2 yolks (use the whites for something else)'],'30 g sugar · 20 ml rum or orange liqueur (optional)'],
+ steps:['Melt the chocolate over a bain-marie (bowl over barely simmering water) and let it cool a little.','Whisk the 2 eggs, 2 yolks and the sugar over the water bath until thick and warm, then off the heat until cool and pale.','Stir the egg foam into the chocolate with the liqueur, then fold in the whipped cream in two goes.','Spoon into glasses and chill at least 3 hours.']},
+{id:'sourcreamtarte',n:'Sour Cream & Topfen Tart',e:'🥧',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:25,cook:40,serves:8,tags:['baking','make ahead'],ahead:'Keeps 3 days in the fridge.',by:'Family cookbook',
+ ing:[['flour',300,'for the base'],['butter',200,'cold'],['icingsugar',100],['eggs',6,'2 yolks for the dough + 4 eggs for the filling'],['sourcream',250],['topfen',250],'100 g sugar · pinch of salt · vanilla sugar · 1 vanilla pod (or 2 tsp vanilla sugar)',['lime',1,'juice and zest']],
+ steps:['Knead flour, butter, icing sugar, 2 yolks, salt, vanilla sugar and a little lemon or lime zest into a short-crust dough; wrap and chill 1 hour.','Roll the dough between two sheets of cling film and press into a greased tart tin; prick the base and edge with a fork.','Blend sour cream, Topfen, sugar, 4 eggs, vanilla and lime juice and zest to a smooth filling; pour onto the dough.','Bake at 160 °C fan about 40 minutes until just set. Cool completely before slicing.']},
+{id:'brownie',n:'Chocolate Brownies',e:'🍫',cu:'American',main:'Dessert',meal:['dessert'],prep:10,cook:15,serves:12,tags:['baking','make ahead'],ahead:'Keeps 4 days in a tin.',by:'Family cookbook',
+ ing:[['choc',200,'dark'],['butter',200],['eggs',4],['flour',100],'70 g sugar (use up to 150 g for a sweeter brownie)'],
+ steps:['Melt the chocolate with the butter and sugar over low heat, then let it cool slightly.','Stir in the eggs one by one, then fold in the flour.','Spread in a lined tin (about 20 × 30 cm) and bake at 150 °C fan for about 15 minutes — the middle should stay fudgy.','Cool in the tin, then cut into squares.']},
+{id:'griessschmarren',n:'Semolina Schmarren with Rum Raisins',e:'🥞',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:15,cook:20,serves:4,tags:['classic','oven'],by:'Family cookbook',
+ ing:[['milk',300],['semolina',120],['eggs',4,'separated'],['raisins',40,'soaked in a little rum or warm water'],['lemon',0.5,'zest'],['butter',20,'for the pan'],'50 g sugar · 1 tsp vanilla sugar · pinch of salt · icing sugar to finish'],
+ steps:['Bring the milk to the boil, stir in the semolina and cook to a thick porridge; let it cool a little.','Mix in the yolks, lemon zest, sugar, vanilla sugar and raisins. Whisk the whites with the salt until stiff and fold in.','Pour into a hot buttered ovenproof pan and bake at 180 °C for about 15 minutes until golden.','Cut or tear into pieces, dust with icing sugar and caramelise briefly in the pan.']},
+{id:'topfenknoedel',n:'Strawberry Topfen Dumplings (Erdbeerknödel)',e:'🍓',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:25,cook:20,serves:4,tags:['classic','weekend'],by:'Family cookbook',
+ ing:[['topfen',250],['flour',70],['butter',110,'70 g melted for the dough + 40 g for the crumbs'],['semolina',70],['eggs',1],['strawberries',200,'or frozen berries — one per dumpling'],['breadcrumbs',60],'pinch of salt · icing sugar and 1 tbsp sugar'],
+ steps:['Stir Topfen, flour, 70 g melted butter, semolina, egg and salt into a dough; cover and rest 1 hour in the fridge.','With wet hands flatten a portion of dough, wrap it around a strawberry (add a sugar cube if you like) and roll into a ball.','Simmer the dumplings in salted water 12–15 minutes.','Toast the breadcrumbs in the remaining butter with 1 tbsp sugar, roll the dumplings in them and dust with icing sugar.']},
+{id:'safranpears',n:'Saffron Poached Pears',e:'🍐',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:10,cook:25,serves:6,tags:['make ahead','festive'],ahead:'Keeps 4 days in their syrup.',by:'Family cookbook',
+ ing:[['pear',900,'6 pears, peeled, halved and cored'],['whitewine',250],['saffron',0.2,'a pinch'],'250 ml water · 100 g sugar · 1 star anise · 3–4 cloves · 1 cinnamon stick'],
+ steps:['Crush the saffron and stir it into the white wine and water.','Melt the sugar in a wide pot, add the saffron wine and spices and bring to the boil.','Poach the pears in the syrup until just tender, about 15–20 minutes.','Serve warm or cold with a little of the syrup.']},
+{id:'toufsouffle',n:'Vanilla Topfen Soufflé',e:'🍮',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:20,cook:20,serves:4,tags:['oven'],by:'Family cookbook',
+ ing:[['topfen',280,'pressed through a sieve'],['eggs',4,'separated'],['cornstarch',40],['lemon',0.5,'zest'],'80 g sugar · 1 vanilla pod (or 2 tsp vanilla sugar) · butter and sugar for the moulds'],
+ steps:['Butter four ramekins or glasses and dust them with sugar.','Stir Topfen, yolks, vanilla, cornstarch and lemon zest until smooth.','Whisk the whites with the sugar to stiff peaks; fold in a third, then the rest.','Fill the moulds to 1 cm below the rim and bake in a water bath at 180 °C for 15–20 minutes. Serve straight away.']},
+{id:'yogurtmousse',n:'Yogurt Mousse with Berries',e:'🍨',cu:'Modern',main:'Dessert',meal:['dessert'],prep:20,cook:5,serves:6,tags:['make ahead','no-bake'],ahead:'Set 4+ hours; keeps 2 days.',by:'Family cookbook',
+ ing:[['yogurt',500,'plain'],['cream',250,'whipped'],['gelatine',6,'sheets'],['berries',150,'puréed with the lemon juice'],['lemon',0.5,'juice'],'100 g sugar · 1 tsp vanilla sugar'],
+ steps:['Soak the gelatine in cold water 10 minutes.','Stir yogurt, sugar, vanilla sugar, lemon juice and the berry purée until smooth.','Squeeze out the gelatine, dissolve it in 2 tbsp warm water or syrup and stir it into the yogurt cream.','Fold in the whipped cream, fill glasses and chill several hours.']},
+{id:'applesauce',n:'Vanilla Cinnamon Apple Sauce (Apfelmus)',e:'🍎',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:10,cook:20,serves:8,tags:['make ahead','batch'],ahead:'Keeps 5 days in the fridge; freezes well.',by:'Family cookbook',
+ ing:[['apple',1000,'peeled, quartered, cored'],['lemon',0.5,'juice'],'80 ml water · 2 tbsp sugar · 1 cinnamon stick · 1 vanilla pod (or 1 tsp vanilla sugar)'],
+ steps:['Bring water, sugar, cinnamon and vanilla to the boil.','Add the apple pieces with the lemon juice and simmer gently 15–20 minutes.','Remove cinnamon and vanilla and purée with a hand blender. Serve warm or cold.']},
+{id:'honigkuchen',n:'Honey Spice Loaf (Honigkuchen)',e:'🍯',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:15,cook:40,serves:12,tags:['baking','make ahead','festive'],ahead:'Keeps 1 week wrapped; better after a day.',by:'Family cookbook',
+ ing:[['eggs',3],['butter',100,'melted'],['milk',200],['honey',30,'2 tbsp'],['flour',260],['almonds',150,'ground almonds / hazelnuts'],'225 g sugar · 2 tsp gingerbread spice · ½ tsp ground cloves · 2 tsp vanilla sugar · 2 tsp baking powder · 1 tsp cocoa'],
+ steps:['Whisk eggs and sugar until foamy; add the melted butter, milk and honey.','Fold in flour, nuts, spices, baking powder and cocoa.','Pour into a lined loaf tin and bake at 180 °C with a small tray of water in the oven for 40 minutes (check with a skewer).','Cool, then slice.']},
+{id:'topfengnocchi',n:'Sweet Topfen Gnocchi with Butter Crumbs',e:'🥣',cu:'Austrian',main:'Dessert',meal:['dessert'],prep:20,cook:10,serves:4,tags:['classic'],by:'Family cookbook',
+ ing:[['topfen',250],['butter',160,'60 g for the dough + 100 g for the crumbs'],['eggs',2,'1 egg + 1 yolk'],['semolina',60],['flour',100],['breadcrumbs',100],['lemon',0.5,'zest'],'30 g icing sugar · vanilla sugar · pinch of salt'],
+ steps:['Mix Topfen, 60 g soft butter, icing sugar, egg, yolk, semolina, flour, vanilla sugar, salt and lemon zest; rest 2 hours.','Shape small gnocchi and let them draw in gently simmering salted water for about 10 minutes.','Toast the breadcrumbs in the rest of the butter. Toss the gnocchi in the crumbs and dust with icing sugar.']},
+
+{id:'sidemash',n:'Classic Mashed Potatoes (Kartoffelpüree)',e:'🥔',cu:'Austrian',main:'Veggie',meal:['side'],prep:10,cook:25,serves:4,tags:['side','classic','comfort'],by:'Family cookbook',
+ ing:[['potato',800,'floury'],['butter',60],['milk',200,'hot'],'salt · nutmeg'],
+ steps:['Boil the potatoes until soft, drain and let them steam dry.','Press or mash them while hot, then stir in the butter and hot milk.','Season with salt and nutmeg.']},
+{id:'sideroesti',n:'Crispy Rösti',e:'🥔',cu:'Swiss',main:'Veggie',meal:['side'],prep:15,cook:20,serves:4,tags:['side','classic'],by:'Family cookbook',
+ ing:[['potato',800,'boiled the day before, coarsely grated'],['onion',60,'1 small, finely diced and sweated'],['butter',30,'clarified butter or oil for frying'],'salt & pepper'],
+ steps:['Mix the grated potatoes with the soft onion, salt and pepper.','Heat butter in a non-stick pan, press the potato mix flat and fry 8–10 minutes until golden.','Turn with the help of a plate and fry the other side until crisp.']},
+{id:'sidedumpling',n:'Bread Dumpling Roll (Serviettenknödel)',e:'🍞',cu:'Austrian',main:'Veggie',meal:['side'],prep:15,cook:30,serves:6,tags:['side','classic','make ahead'],ahead:'Keeps 2 days; slice and pan-fry leftovers.',by:'Family cookbook',
+ ing:[['knoedelbrot',250,'dumpling bread cubes'],['milk',200,'warm'],['eggs',2,'separated'],['butter',50],['parsley',0.5,'chopped'],'salt · nutmeg'],
+ steps:['Warm the milk with the butter and seasoning, pour it over the bread cubes and leave 20 minutes.','Mix in the yolks and parsley, then fold in the whites beaten to stiff peaks.','Shape a firm roll, wrap it in cling film then foil (or a cloth) and twist the ends closed.','Simmer gently 30 minutes, unwrap, slice and brush with butter.']},
+{id:'sidered',n:'Braised Red Cabbage (Rotkraut)',e:'🥬',cu:'Austrian',main:'Veggie',meal:['side'],prep:15,cook:45,serves:6,tags:['side','winter','make ahead','festive'],ahead:'Tastes better on day 2; freezes well.',by:'Family cookbook',
+ ing:[['redcabbage',1000,'finely shredded'],['apple',125,'sliced'],['onion',50,'diced'],['redwine',100],['vinegar',20,'1–2 tbsp'],'3 tbsp oil · 25 g sugar · 1 cinnamon stick · caraway · lemon juice · salt & pepper · 150 ml water'],
+ steps:['Marinate the cabbage with caraway, lemon juice, cinnamon and apple.','Caramelise the sugar in the oil, fry the onion, deglaze with red wine.','Add the cabbage with its marinade, water and vinegar; season and simmer, covered, 35–45 minutes until soft.','Thicken with a little cornstarch if you like and adjust sugar, salt and vinegar.']},
+{id:'sidesweetmash',n:'Sweet Potato Mash with Lime',e:'🍠',cu:'Modern',main:'Veggie',meal:['side'],prep:10,cook:25,serves:4,tags:['side','vegetarian'],by:'Family cookbook',
+ ing:[['sweetpotato',700,'peeled, cubed'],['potato',300,'floury, peeled, cubed'],['butter',30],['lime',0.5,'juice'],'salt · nutmeg · a splash of cream (optional)'],
+ steps:['Boil the potatoes and sweet potatoes in salted water until soft; drain and steam dry.','Mash or purée with butter, lime juice, salt and nutmeg; loosen with a splash of cream if needed.']},
+{id:'sidepolenta',n:'Creamy Polenta (also pan-fried)',e:'🌽',cu:'Italian',main:'Veggie',meal:['side'],prep:5,cook:20,serves:4,tags:['side','comfort','vegetarian'],by:'Family cookbook',
+ ing:[['polenta',150],['milk',375],['butter',50],['cream',60],'salt · nutmeg'],
+ steps:['Bring milk, butter, cream, salt and nutmeg to the boil.','Stir in the polenta and cook 15–20 minutes, stirring constantly, until thick.','Serve creamy — or pour into a tray, chill, cut slices and fry them in butter until golden on both sides.']},
+{id:'sidekohlrabi',n:'Creamed Kohlrabi',e:'🥬',cu:'Austrian',main:'Veggie',meal:['side'],prep:10,cook:15,serves:4,tags:['side','vegetarian'],by:'Family cookbook',
+ ing:[['kohlrabi',2,'peeled and sliced'],['butter',20],['flour',20],['cream',125],['whitewine',60,'or stock'],'fresh herbs (parsley, chives) · salt, white pepper, nutmeg'],
+ steps:['Blanch the kohlrabi slices in salted water about 5 minutes, keep a little of the water.','Melt the butter, stir in the flour, deglaze with the wine, then add cream and a splash of kohlrabi water.','Season, bring to the boil, fold in the kohlrabi and herbs.']},
+{id:'sidesprouts',n:'Brussels Sprouts with Pear',e:'🥬',cu:'Modern',main:'Veggie',meal:['side'],prep:10,cook:20,serves:4,tags:['side','winter'],by:'Family cookbook',
+ ing:[['brusselssprouts',400,'trimmed, base cross-cut'],['pear',200,'1 pear, finely diced'],['butter',20],'pinch of sugar · salt'],
+ steps:['Blanch the sprouts 10–15 minutes in salted water, then chill in ice water.','Sweat the diced pear in butter with a pinch of sugar.','Toss the hot sprouts in the pear butter and season with salt and sugar.']},
+{id:'sideschupf',n:'Pan-fried Schupfnudeln (Potato Fingers)',e:'🥔',cu:'Austrian',main:'Veggie',meal:['side'],prep:25,cook:20,serves:4,tags:['side','comfort'],by:'Family cookbook',
+ ing:[['potato',500,'floury, boiled in their skins'],['cornstarch',100,'potato starch if you have it'],['semolina',70],['butter',30,'+ more for frying'],['eggs',1,'1–2 yolks'],'salt'],
+ steps:['Boil the potatoes in their skins, peel them hot and press them through a ricer.','Quickly knead with starch, semolina, soft butter, egg yolk and salt into a dough.','Roll into finger-thick pieces with tapered ends.','Simmer in salted water until they float, then pan-fry in butter until golden (or deep-fry).']},
+{id:'sidegnocchi',n:'Homemade Potato Gnocchi',e:'🥔',cu:'Italian',main:'Veggie',meal:['side'],prep:30,cook:10,serves:4,tags:['weekend','vegetarian'],by:'Family cookbook',
+ ing:[['potato',600,'floury, boiled and pressed'],['eggs',2,'yolks only'],['flour',140],'salt · pepper · nutmeg'],
+ steps:['Peel and boil the potatoes, press them through a ricer and let the steam escape.','Mix with the yolks, flour and seasoning to a soft dough.','Roll 1 cm ropes, cut into 2 cm pieces and press with a fork or gnocchi board.','Simmer in salted water 5–10 minutes until they float; serve with butter, sage or sauce.']},
+{id:'sidepeas',n:'Pea Purée with Lime',e:'🟢',cu:'Modern',main:'Veggie',meal:['side'],prep:5,cook:5,serves:4,tags:['side','10 min','vegetarian'],by:'Family cookbook',
+ ing:[['peas',450,'frozen'],['butter',15,'1 tbsp'],['lime',0.5,'juice'],'cream, a splash · salt & pepper'],
+ steps:['Cook the peas 3 minutes in hot water, drain and blend smooth.','Melt the butter, stir in the purée and heat through.','Season with salt, pepper and lime juice; loosen with a little cream.']},
+{id:'siderosemarypot',n:'Rosemary Potatoes',e:'🥔',cu:'Mediterranean',main:'Veggie',meal:['side'],prep:5,cook:25,serves:4,tags:['side','vegetarian'],by:'Family cookbook',
+ ing:[['potato',700,'new or waxy, boiled until almost done'],['rosemary',0.5],['garlic',5,'1–2 cloves'],'3 tbsp olive oil · coarse salt · cracked pepper'],
+ steps:['Boil the potatoes until nearly tender, halve or quarter them.','Fry in olive oil with rosemary and garlic over medium-high heat until crisp, 12–15 minutes.','Finish with coarse salt and cracked pepper.']},
+{id:'sidelentil',n:'Marinated Lentil Salad',e:'🥗',cu:'Modern',main:'Veggie',meal:['side'],prep:15,cook:25,serves:3,tags:['side','make ahead','vegetarian'],ahead:'Make a day ahead — the lentils soak up the dressing.',by:'Family cookbook',
+ ing:[['lentils',150,'mix of green/brown/red if you like'],['carrot',100,'diced'],['scallion',0.5,'finely sliced'],['garlic',5,'1 clove'],'3 tbsp vinegar · 1 tsp Dijon mustard · 3 tbsp olive or walnut oil · thyme · chives · salt & pepper'],
+ steps:['Cook each type of lentil separately until just tender (red ones need only 8 minutes).','Blanch the carrot briefly. Blend or whisk vinegar, mustard, oil, salt and pepper; add garlic, spring onion and herbs.','Marinate everything while still warm and chill. Serve with a piece of warm fish or a soft egg.']},
+{id:'sidemango',n:'Mango Salad with Sesame & Ginger',e:'🥭',cu:'Modern',main:'Veggie',meal:['side'],prep:15,cook:0,serves:2,tags:['side','fresh','5 min'],by:'Family cookbook',
+ ing:[['mango',1,'diced small'],['pepper',100,'½ red pepper, diced'],['redonion',60,'½, diced'],['scallion',0.5,'sliced'],['ginger',10,'grated'],['cilantro',0.25,'chopped'],'1 tbsp rice or white wine vinegar · 1 tsp sesame oil · chili sauce · splash of juice'],
+ steps:['Dice mango, pepper and onion finely.','Mix vinegar, sesame oil, ginger, chili sauce and a splash of juice, toss with the salad and herbs.','Serve fresh, e.g. with grilled fish or chicken.']},
+{id:'sidetzatziki',n:'Tzatziki',e:'🥒',cu:'Greek',main:'Veggie',meal:['side'],prep:10,cook:0,serves:4,tags:['side','5 min','fresh','vegetarian'],by:'Family cookbook',
+ ing:[['cucumber',1,'peeled, grated, salted and squeezed'],['greekyog',300],['dill',0.25,'chopped'],['mint',0.15,'a few leaves'],['garlic',5,'1 clove, grated'],'1 tbsp olive oil · 1 tsp white wine vinegar · lemon juice · salt'],
+ steps:['Grate the cucumber, salt it and let it drain for an hour, then squeeze out the liquid.','Stir the yogurt with dill, mint, garlic, oil, vinegar, lemon juice and salt.','Fold in the cucumber and chill before serving.']},
+
+{id:'beetsoup',n:'Creamy Beetroot Soup with Horseradish',e:'🥣',cu:'Austrian',main:'Veggie',meal:['dinner','lunch'],prep:10,cook:30,serves:4,tags:['soup','vegetarian','winter','batch'],ahead:'Keeps 3 days; freezes well.',by:'Family cookbook',
+ ing:[['beet',500,'cooked or raw, diced'],['shallot',100,'diced'],['butter',15],['cream',150,'or crème fraîche'],['kren',1,'a spoonful, to finish'],'600 ml vegetable stock (1 stock cube) · salt & pepper'],
+ steps:['Sweat the shallots in butter, add the beetroot and stock.','Simmer about 25 minutes until tender (or 5 minutes if pre-cooked).','Add the cream, purée smooth and season with salt, pepper and horseradish.','Serve with a swirl of cream and bread.']},
+{id:'asparagusrisotto',n:'Asparagus Risotto',e:'🌱',cu:'Italian',main:'Veggie',meal:['dinner','lunch'],prep:15,cook:30,serves:3,tags:['vegetarian','comfort'],by:'Family cookbook',
+ ing:[['asparagus',500,'peel white asparagus fully, green only the lower third'],['shortrice',250,'risotto rice'],['shallot',60,'2 shallots'],['butter',20],['whitewine',125,'a glass'],['parmesan',50,'grated'],'1 tbsp olive oil · stock cube · salt & pepper'],
+ steps:['Cook the asparagus (tied in a bundle) in salted water with a pinch of sugar and a splash of wine until just tender; keep the water as stock and set the tips aside.','Sweat the shallots in butter and oil, add the rice until glossy, then deglaze with the wine.','Add the hot asparagus stock a ladle at a time, stirring, until the rice is al dente (about 18 minutes). Add the sliced asparagus pieces 5 minutes before the end.','Stir in the parmesan, season and garnish with the tips.']},
+{id:'lentilpatties',n:'Lentil Patties with Tzatziki',e:'🧆',cu:'Greek',main:'Veggie',meal:['dinner','lunch'],prep:20,cook:20,serves:3,tags:['vegetarian','cheap','batch'],by:'Family cookbook (quantities estimated)',
+ ing:[['lentils',200,'cooked until soft, drained'],['potato',200,'boiled'],['eggs',1],['onion',60],['mint',0.25,'chopped'],['flour',40],['breadcrumbs',60,'to coat'],['cucumber',1,'for the tzatziki'],['greekyog',300,'for the tzatziki'],['dill',0.25],'oil for frying · salt, pepper, cumin · garlic, lemon, olive oil'],
+ steps:['Blend the cooked lentils with the boiled potato, egg, onion, mint and flour; season with salt, pepper and cumin.','Shape patties and coat in breadcrumbs.','Fry in oil on medium heat until crisp, about 4 minutes per side.','Tzatziki: grate and squeeze the cucumber, stir with yogurt, dill, garlic, olive oil and lemon juice. Serve together.']},
+{id:'tortillachicken',n:'Chicken Fingers in Tortilla-Chip Crust',e:'🍗',cu:'Tex-Mex',main:'Chicken',meal:['dinner'],prep:15,cook:15,serves:3,tags:['air fryer','quick','30 min'],by:'Family cookbook (quantities estimated)',
+ ing:[['chicken',500,'cut into fingers'],['tortchips',100,'crushed fine'],['eggs',2,'beaten'],['flour',40],'salt & pepper · lime wedges and sour cream or salsa to serve'],
+ steps:['Season the chicken fingers with salt and pepper.','Dip in flour, then egg, then crushed tortilla chips, pressing the crumbs on.','Air-fry at 190 °C for 10–12 minutes (or deep-fry until golden), turning once.','Serve with lime, sour cream or salsa.']},
 ];
 // Steps for recipes defined above without explicit steps
 const EXTRA_STEPS = {
@@ -589,8 +690,10 @@ RECIPES.forEach(r => { if (!r.steps) r.steps = EXTRA_STEPS[r.id] || []; });
 const DAYS = ['mon','tue','wed','thu','fri','sat','sun'];
 const DAY_LONG = {mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
 const DAY_SHORT = {mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat',sun:'Sun'};
-const MEALS = ['L','D','T','S','K'];
-const MEAL_LONG = {L:'Lunch',D:'Dinner',T:'Side dish',S:'Dessert',K:'Drink'};
+const MEALS = ['L','D','T','T2','T3','S','K'];
+const MEAL_LONG = {L:'Lunch',D:'Dinner',T:'Side dish',T2:'Side dish',T3:'Side dish',S:'Dessert',K:'Drink'};
+const SIDE_SLOTS = ['T','T2','T3'];
+const isSideSlot = m => m === 'T' || m === 'T2' || m === 'T3';
 const WEEKEND = {sat:1, sun:1};
 const SEASONS = {Spring:[3,4,5],Summer:[6,7,8],Autumn:[9,10,11],Winter:[12,1,2]};
 const SEASON_EMOJI = {Spring:'🌷',Summer:'☀️',Autumn:'🍂',Winter:'❄️'};
@@ -690,7 +793,7 @@ function costPerPortion(r) {
 const isPerishable = it => it && it.keep <= 14 && !it.flags.includes('f') && !it.flags.includes('p');
 
 // ---- plan helpers ----
-function emptyPlan() { const p = {}; DAYS.forEach(d => p[d] = {L:{r:'',lo:false}, D:{r:'',lo:false}, T:{r:'',lo:false}, S:{r:'',lo:false}, K:{r:'',lo:false}}); return p; }
+function emptyPlan() { const p = {}; DAYS.forEach(d => p[d] = {L:{r:'',lo:false}, D:{r:'',lo:false}, T:{r:'',lo:false}, T2:{r:'',lo:false}, T3:{r:'',lo:false}, S:{r:'',lo:false}, K:{r:'',lo:false}}); return p; }
 function clonePlan(p) { return JSON.parse(JSON.stringify(p)); }
 function slotsOf(plan) { const out = []; DAYS.forEach(d => MEALS.forEach(m => { const s = plan[d] && plan[d][m]; if (s && s.r && RMAP[s.r]) out.push({d, m, r: s.r, lo: !!s.lo, fz: s.fz || ''}); })); return out; }
 function cookedIds(plan) { return [...new Set(slotsOf(plan).filter(s => s.m === 'L' || s.m === 'D').map(s => s.r))]; }
@@ -701,17 +804,19 @@ function buildList(plan, opts) {
   const people = opts.people || 2, month = opts.month, have = opts.have || {}, needP = opts.needPantry || {}, drop = opts.drop || {};
   const portions = {}, isDessert = {}, isSideRec = {}, isDrinkRec = {};
   const guests = opts.guests || {};
-  slotsOf(plan).forEach(s => { if (s.fz) return; portions[s.r] = (portions[s.r] || 0) + people + (s.lo ? 0 : (+guests[s.d] || 0)); if (s.m === 'S') isDessert[s.r] = true; if (s.m === 'T') isSideRec[s.r] = true; if (s.m === 'K') isDrinkRec[s.r] = true; });
+  slotsOf(plan).forEach(s => { if (s.fz) return; portions[s.r] = (portions[s.r] || 0) + people + (s.lo ? 0 : (+guests[s.d] || 0)); if (s.m === 'S') isDessert[s.r] = true; if (isSideSlot(s.m)) isSideRec[s.r] = true; if (s.m === 'K') isDrinkRec[s.r] = true; });
   const factors = {}, freezer = [];
   Object.keys(portions).forEach(id => {
     const r = RMAP[id]; let f = portions[id] / (r.serves || 2);
-    if (r.batch && f < 1) { f = 1; const extra = Math.round(r.serves - portions[id]); if (extra > 0) freezer.push({r: id, portions: extra}); }
+    // a dessert is made as written (not cut down to two portions): one full recipe per dessert slot
+    if (isDessert[id] && !slotsOf(plan).some(x => x.r === id && x.m !== 'S')) { const cnt = slotsOf(plan).filter(x => x.r === id && x.m === 'S' && !x.fz).length || 1; f = cnt; portions[id] = cnt * (r.serves || 2); }
+    else if (r.batch && f < 1) { f = 1; const extra = Math.round(r.serves - portions[id]); if (extra > 0) freezer.push({r: id, portions: extra}); }
     factors[id] = f;
   });
   // demands
   let demands = [];
   Object.keys(factors).forEach(id => {
-    const r = RMAP[id], f = factors[id], opt = !!isDessert[id] && !slotsOf(plan).some(s => s.r === id && s.m !== 'S'), side = !!isSideRec[id] && !slotsOf(plan).some(s => s.r === id && s.m !== 'T'), drink = !!isDrinkRec[id] && !slotsOf(plan).some(s => s.r === id && s.m !== 'K');
+    const r = RMAP[id], f = factors[id], opt = !!isDessert[id] && !slotsOf(plan).some(s => s.r === id && s.m !== 'S'), side = !!isSideRec[id] && !slotsOf(plan).some(s => s.r === id && !isSideSlot(s.m)), drink = !!isDrinkRec[id] && !slotsOf(plan).some(s => s.r === id && s.m !== 'K');
     r.ing.forEach((ing, idx) => { if (!Array.isArray(ing) || !ITEMS[ing[0]]) return; demands.push({id: ing[0], q: ing[1] * f, r: id, idx, alt: ing[3], opt, side, drink}); });
   });
   const totalsOf = () => { const t = {}; demands.forEach(d => { if (!d.opt) t[d.id] = (t[d.id] || 0) + d.q; }); return t; };
@@ -764,6 +869,46 @@ function buildList(plan, opts) {
   const pf = opts.priceFactor || 1; const rawTill = till; till *= pf; optTill *= pf;
   return {items, till, drinkTill, rawTill, priceFactor: pf, optTill, used, waste, fridge, frozenPacks, freezer, swaps, portions, factors};
 }
+
+// ---- rolling a week over ----
+// What a new week starts with from last week's saved document: what is still at home, and what was never bought.
+// These only ever build the starting point of a week that does not exist yet; they never touch a saved week.
+function carryHome(prev) {
+  const out = {have: {}, homeX: {}};
+  if (!prev) return out;
+  const named = {};
+  Object.keys(prev.have || {}).forEach(id => { if (prev.have[id] && ITEMS[id] && !ITEMS[id].flags.includes('p')) out.have[id] = true; });
+  Object.entries(prev.homeX || {}).forEach(([k, x]) => {
+    if (!x || x.deleted || !x.name) return;
+    const e = {name: x.name, carried: true}; if (x.itemId) e.itemId = x.itemId; if (x.cat) e.cat = x.cat; if (x.emoji) e.emoji = x.emoji;
+    out.homeX[k] = e;
+    if (x.itemId && ITEMS[x.itemId] && (prev.have || {})[x.itemId] !== false) { out.have[x.itemId] = true; named[x.itemId] = 1; }
+  });
+  Object.keys(out.have).forEach(id => { if (!named[id]) out.homeX['c_' + id] = {name: ITEMS[id].name, itemId: id, carried: true}; });
+  return out;
+}
+// Things on last week's list that nobody ticked off. prevOpts = the options last week was planned with.
+function carryUnbought(prev, newPlan, newOpts, prevOpts) {
+  const out = {};
+  if (!prev || !prev.plan) return out;
+  const checked = prev.checked || {};
+  const pl = buildList(prev.plan, Object.assign({}, prevOpts || {}, {have: prev.have || {}, needPantry: prev.needPantry || {}, drop: prev.dropped || {}, guests: prev.guests || {}}));
+  const nl = buildList(newPlan, newOpts);
+  const buying = new Set(nl.items.filter(i => !i.atHome && !i.dropped && i.qMain > 0).map(i => i.id));
+  pl.items.forEach(i => {
+    if (i.atHome || i.dropped || i.pantry || checked[i.id] || !(i.qMain > 0) || buying.has(i.id)) return;
+    out['c_' + i.id] = {name: i.it.name, itemId: i.id, n: Math.max(1, i.packsMain), carried: true};
+  });
+  Object.entries(prev.extras || {}).forEach(([k, x]) => {
+    if (!x || x.deleted || !x.name || checked['x:' + k]) return;
+    out[k.startsWith('c_') ? k : 'c_' + k] = Object.assign({}, x, {carried: true});
+  });
+  return out;
+}
+// item ids the planner should try to use up: what is at home
+function carryUseUp(have) { return Object.keys(have || {}).filter(id => have[id] && ITEMS[id]); }
+// still waiting to be bought: a gentle nudge towards recipes that use them (they are on the list anyway)
+function carrySoftUp(extras) { return [...new Set(Object.values(extras || {}).filter(x => x && !x.deleted && x.itemId && ITEMS[x.itemId]).map(x => x.itemId))]; }
 
 // ---- theme nights ----
 const PASTA_IDS = {pasta: 1, orzo: 1, lasagne: 1, spaetzle: 1, gnocchi: 1, ramen: 1};
@@ -829,7 +974,8 @@ function generatePlan(o) {
   const lunches = pool.filter(r => has(r, 'lunch') && totalTime(r) <= 45);
   const desserts = pool.filter(r => has(r, 'dessert'));
   const useHits = r => ingItems(r).filter(([id]) => useUp.includes(id)).length;
-  const baseW = r => Math.exp(0.9 * seasonScore(r, month) + (favs[r.id] || r.fav ? 0.7 : 0) + 0.8 * useHits(r) - 0.35 * costPerPortion(r) + rateBonus(r, o.ratings) + (focus && focus.test(r) ? 2 : 0));
+  const softUp = o.softUp || [], softHits = r => ingItems(r).filter(([id]) => softUp.includes(id)).length;
+  const baseW = r => Math.exp(0.9 * seasonScore(r, month) + (favs[r.id] || r.fav ? 0.7 : 0) + 0.8 * useHits(r) + 0.3 * softHits(r) - 0.35 * costPerPortion(r) + rateBonus(r, o.ratings) + (focus && focus.test(r) ? 2 : 0));
   const cap = r => focus && focus.test(r) ? 5 : (r.main === 'Veggie' ? 3 : 2);
   const isSkip = (d, m) => !!skip[d + m];
   const OUT = () => ({r: '', lo: false, out: true});
@@ -902,7 +1048,7 @@ function rateBonus(r, ratings) {
 }
 const NOT_VEG = {potato: 1, garlic: 1, lemon: 1, chili: 1, ginger: 1};
 const PC_GRAMS = {cucumber: 300, lettuce: 250, avocado: 150};
-const LEGUMES = {lentils: 1, chickpeas: 1, kidney: 1, tofu: 1, silken: 1, sprouts: 1, peas: 1};
+const LEGUMES = {lentils: 1, greenlentils: 1, brownlentils: 1, chickpeas: 1, kidney: 1, whitebeans: 1, tofu: 1, silken: 1, sprouts: 1, peas: 1};
 function balanceOf(plan, list, people) {
   const cooked = DAYS.map(d => plan[d].D).filter(s => s.r && RMAP[s.r] && !s.lo).map(s => RMAP[s.r]);
   const meals = slotsOf(plan).filter(s => (s.m === 'L' || s.m === 'D') && !s.lo).map(s => RMAP[s.r]);
@@ -927,6 +1073,7 @@ function scorePlan(plan, o) {
   s -= Math.max(0, list.till - (o.target || 60)) * 2.5 + Math.max(0, list.till - (o.max || 85)) * 8;
   s -= Math.max(0, list.fridge - 14) * 0.9;
   s += 2.5 * useUp.filter(id => list.items.some(i => i.id === id && i.qMain > 0)).length;
+  s += 1 * (o.softUp || []).filter(id => list.items.some(i => i.id === id && i.qMain > 0)).length;
   if (FOCUS[o.focus]) s += 3 * ids.filter(id => FOCUS[o.focus].test(RMAP[id])).length;
   ids.forEach(id => { const x = (o.ratings || {})[id]; if (x) s += 0.6 * Math.min(x.up || 0, 3) - 1.2 * Math.min(x.down || 0, 3); });
   const b = balanceOf(plan, list, o.people);
@@ -955,7 +1102,7 @@ function swapSuggestions(plan, d, m, o) {
   const inPlan = new Set(cookedIds(plan));
   const want = m === 'S' ? 'dessert' : (m === 'L' ? null : 'dinner');
   const avoids = avoidTest(o.avoid);
-  const pool = allRecipes(o.hidden).filter(r => r.id !== cur && !avoids(r) && (!r.occ || o.withOcc) && (m === 'T' ? isSide(r) : m === 'K' ? isDrink(r) : want ? r.meal.includes(want) : (r.meal.includes('lunch') || r.meal.includes('dinner'))));
+  const pool = allRecipes(o.hidden).filter(r => r.id !== cur && !avoids(r) && (!r.occ || o.withOcc) && (isSideSlot(m) ? isSide(r) : m === 'K' ? isDrink(r) : want ? r.meal.includes(want) : (r.meal.includes('lunch') || r.meal.includes('dinner'))));
   return pool.map(r => {
     const np = setSlotInPlan(plan, d, m, r.id, false);
     const l = buildList(np, o);
